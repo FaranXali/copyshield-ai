@@ -15,7 +15,7 @@ from pathlib import Path
 import sqlite3
 from typing import Any, Iterator
 
-from core.config import load_config, resolve_path
+from core.config import is_serverless, load_config, resolve_path
 from core.logger import get_logger
 from database.models import ReferenceDocumentRecord, SavedReportSummary
 
@@ -83,8 +83,11 @@ class CopyShieldDB:
 
     def __init__(self, db_path: Path | None = None) -> None:
         if db_path is None:
-            cfg = load_config()
-            db_path = resolve_path(cfg["paths"]["database_path"])
+            if is_serverless():
+                db_path = Path("/tmp/copyshield.db")
+            else:
+                cfg = load_config()
+                db_path = resolve_path(cfg["paths"]["database_path"])
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.init_schema()

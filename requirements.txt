@@ -1,5 +1,6 @@
 # CopyShield AI — Python Dependencies
 # 100% local, free, and open-source stack (CPU-friendly)
+--extra-index-url https://download.pytorch.org/whl/cpu
 
 # Web backend (REST API + static website serving)
 fastapi>=0.115.0

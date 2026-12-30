@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,11 @@ import yaml
 # Resolve repository root dynamically so no paths are hard-coded.
 BASE_DIR: Path = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH: Path = BASE_DIR / "config.yaml"
+
+
+def is_serverless() -> bool:
+    """Return True when running in a read-only serverless environment (e.g. Vercel)."""
+    return bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
 
 
 def resolve_path(relative_or_absolute: str | Path) -> Path:
@@ -59,16 +65,23 @@ def _validate_config(cfg: dict[str, Any]) -> None:
 
 
 def ensure_directories(cfg: dict[str, Any] | None = None) -> dict[str, Path]:
-    """Ensure all configured data directories exist and return resolved paths."""
+    """Ensure all configured data directories exist and return resolved paths.
+
+    Gracefully skips directory creation on read-only serverless filesystems.
+    """
     config = cfg or load_config()
     paths_cfg = config.get("paths", {})
     resolved: dict[str, Path] = {}
     for key, raw_path in paths_cfg.items():
         path = resolve_path(raw_path)
-        if key.endswith("_dir"):
-            path.mkdir(parents=True, exist_ok=True)
-        else:
-            path.parent.mkdir(parents=True, exist_ok=True)
+        if not is_serverless():
+            try:
+                if key.endswith("_dir"):
+                    path.mkdir(parents=True, exist_ok=True)
+                else:
+                    path.parent.mkdir(parents=True, exist_ok=True)
+            except OSError:
+                pass
         resolved[key] = path
     return resolved
 

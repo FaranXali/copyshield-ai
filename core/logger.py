@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import logging
 from logging.handlers import RotatingFileHandler
+from pathlib import Path
 
-from core.config import load_config, resolve_path
+from core.config import is_serverless, load_config, resolve_path
 
 _LOG_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
 _DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
@@ -29,8 +30,11 @@ def get_logger(name: str = "copyshield") -> logging.Logger:
         root.addHandler(console_handler)
 
         try:
-            cfg = load_config()
-            log_path = resolve_path(cfg.get("paths", {}).get("log_file", "data/copyshield.log"))
+            if is_serverless():
+                log_path = Path("/tmp/copyshield.log")
+            else:
+                cfg = load_config()
+                log_path = resolve_path(cfg.get("paths", {}).get("log_file", "data/copyshield.log"))
             log_path.parent.mkdir(parents=True, exist_ok=True)
             file_handler = RotatingFileHandler(
                 log_path, maxBytes=2_000_000, backupCount=2, encoding="utf-8"

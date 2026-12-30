@@ -113,6 +113,13 @@ class SentenceTransformerEmbedder:
 
     def _load(self) -> Any:
         if self._model is None:
+            import os
+            from core.config import is_serverless
+
+            if is_serverless():
+                os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
+                os.environ.setdefault("TRANSFORMERS_CACHE", "/tmp/hf_cache")
+                os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
             try:
                 from sentence_transformers import SentenceTransformer
             except ImportError as exc:
