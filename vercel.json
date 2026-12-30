@@ -3,7 +3,7 @@
   "functions": {
     "app.py": {
       "maxDuration": 300,
-      "excludeFiles": "{tests/**,scripts/**,sample_inputs/**,data/raw/**,data/processed/**,data/private_refs/**,.venv/**}"
+      "excludeFiles": "{tests/**,scripts/**,data/raw/**,data/processed/**,data/private_refs/**,.venv/**}"
     }
   }
 }
