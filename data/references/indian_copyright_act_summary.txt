@@ -1,0 +1,11 @@
+# title: Indian Copyright Act 1957 — Summary Notes
+# url: https://copyright.gov.in/Documents/CopyrightRules1957.pdf
+# source_type: admin_txt
+# credibility: Administrator-Approved Educational Summary (IPR)
+# license: Original academic summary written for CopyShield AI (CC0)
+
+The Copyright Act, 1957 governs copyright law in India and protects original creative expression fixed in a tangible form. Under Section 13 of the Act, copyright subsists in original literary, dramatic, musical, and artistic works, as well as cinematograph films and sound recordings. Crucially, copyright does not extend to underlying ideas, procedures, mathematical methods, or raw facts; it protects only the specific expression chosen by an author.
+
+Section 52 of the Indian Copyright Act outlines specific acts that do not constitute infringement, commonly described as fair dealing exceptions. These provisions cover fair dealing with literary, dramatic, musical, or artistic works for purposes including private or personal use, academic research, criticism or review, and reporting current events. Courts examine the purpose of use, amount and substantiality borrowed, and potential market harm when evaluating fairness.
+
+Substantial similarity analysis asks whether a later work reproduces protectable expression in a qualitative or quantitative sense. Automated similarity percentages cannot legally resolve infringement questions on their own, because lawful quotations, statutory language, shared domain terminology, and independently created works can all raise text overlap metrics.

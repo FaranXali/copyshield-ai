@@ -1,0 +1,10 @@
+# title: Hybrid Text Similarity & Vector Search Notes
+# source_type: admin_txt
+# credibility: Administrator-Approved Technical Reference
+# license: Original academic summary written for CopyShield AI (CC0)
+
+Modern document screening combines lexical exact matching with dense semantic representations. Lexical techniques break normalized text into overlapping n-word shingles and compute Jaccard similarity or longest common substring lengths. These signals excel at pinpointing verbatim copy-paste phrases and minor edits such as deleted words or changed punctuation.
+
+Semantic matching maps overlapping sentence chunks into compact numerical vectors using pre-trained transformer encoders such as all-MiniLM-L6-v2. By normalizing embedding vectors to unit length, inner product search inside a FAISS CPU index computes exact cosine similarity efficiently on ordinary laptop hardware.
+
+Dense embeddings complement lexical matching because paraphrased sentences may share few identical n-grams while occupying nearly identical regions in embedding space. Conversely, short technical phrases copied directly from a long source remain reliably visible to exact shingle checks even when semantic scores are diluted by surrounding prose.

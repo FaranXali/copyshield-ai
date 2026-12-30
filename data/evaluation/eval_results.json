@@ -1,0 +1,241 @@
+{
+  "evaluated_at": "2026-12-30T13:37:43.329552+00:00",
+  "dataset_version": "copyshield-eval-v1",
+  "synthetic_notice": "All entries in this starter benchmark are synthetic, legally permitted research examples written specifically to evaluate exact vs. semantic vs. hybrid screening behavior.",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "flag_threshold": 31.0,
+  "weights": {
+    "semantic_weight": 0.6,
+    "exact_weight": 0.4
+  },
+  "total_test_cases": 16,
+  "methods": {
+    "exact_only": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 6,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "total_time_ms": 53.26,
+      "avg_time_ms": 3.33
+    },
+    "semantic_only": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "total_time_ms": 362.99,
+      "avg_time_ms": 22.69
+    },
+    "hybrid": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 1,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 0.8889,
+      "f1": 0.9412,
+      "total_time_ms": 429.06,
+      "avg_time_ms": 26.82
+    }
+  },
+  "per_case": [
+    {
+      "id": "tc_01",
+      "category": "verbatim_copied",
+      "expected_similar": true,
+      "exact_score": 87.5,
+      "semantic_score": 98.1,
+      "hybrid_score": 93.9,
+      "hybrid_category": "High Risk",
+      "flagged_by_exact": true,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_02",
+      "category": "verbatim_copied",
+      "expected_similar": true,
+      "exact_score": 100.0,
+      "semantic_score": 100.0,
+      "hybrid_score": 100.0,
+      "hybrid_category": "High Risk",
+      "flagged_by_exact": true,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_03",
+      "category": "verbatim_copied",
+      "expected_similar": true,
+      "exact_score": 92.7,
+      "semantic_score": 93.1,
+      "hybrid_score": 92.9,
+      "hybrid_category": "High Risk",
+      "flagged_by_exact": true,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_04",
+      "category": "lightly_paraphrased",
+      "expected_similar": true,
+      "exact_score": 15.4,
+      "semantic_score": 93.4,
+      "hybrid_score": 62.2,
+      "hybrid_category": "Medium Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_05",
+      "category": "lightly_paraphrased",
+      "expected_similar": true,
+      "exact_score": 14.3,
+      "semantic_score": 85.3,
+      "hybrid_score": 56.9,
+      "hybrid_category": "Medium Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_06",
+      "category": "lightly_paraphrased",
+      "expected_similar": true,
+      "exact_score": 0.0,
+      "semantic_score": 93.1,
+      "hybrid_score": 55.9,
+      "hybrid_category": "Medium Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_07",
+      "category": "heavily_paraphrased",
+      "expected_similar": true,
+      "exact_score": 0.0,
+      "semantic_score": 70.8,
+      "hybrid_score": 42.5,
+      "hybrid_category": "Medium Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_08",
+      "category": "heavily_paraphrased",
+      "expected_similar": true,
+      "exact_score": 0.0,
+      "semantic_score": 61.5,
+      "hybrid_score": 36.9,
+      "hybrid_category": "Medium Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": true
+    },
+    {
+      "id": "tc_09",
+      "category": "heavily_paraphrased",
+      "expected_similar": true,
+      "exact_score": 0.0,
+      "semantic_score": 47.3,
+      "hybrid_score": 28.4,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": true,
+      "flagged_by_hybrid": false
+    },
+    {
+      "id": "tc_10",
+      "category": "similar_topic_independent",
+      "expected_similar": false,
+      "exact_score": 0.0,
+      "semantic_score": 23.8,
+      "hybrid_score": 14.3,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": false,
+      "flagged_by_hybrid": false
+    },
+    {
+      "id": "tc_11",
+      "category": "similar_topic_independent",
+      "expected_similar": false,
+      "exact_score": 0.0,
+      "semantic_score": 22.1,
+      "hybrid_score": 13.2,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": false,
+      "flagged_by_hybrid": false
+    },
+    {
+      "id": "tc_12",
+      "category": "similar_topic_independent",
+      "expected_similar": false,
+      "exact_score": 0.0,
+      "semantic_score": 20.9,
+      "hybrid_score": 12.5,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": false,
+      "flagged_by_hybrid": false
+    },
+    {
+      "id": "tc_13",
+      "category": "original_text",
+      "expected_similar": false,
+      "exact_score": 0.0,
+      "semantic_score": 22.9,
+      "hybrid_score": 13.8,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": false,
+      "flagged_by_hybrid": false
+    },
+    {
+      "id": "tc_14",
+      "category": "original_text",
+      "expected_similar": false,
+      "exact_score": 0.0,
+      "semantic_score": 10.5,
+      "hybrid_score": 6.3,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": false,
+      "flagged_by_hybrid": false
+    },
+    {
+      "id": "tc_15",
+      "category": "unrelated_text",
+      "expected_similar": false,
+      "exact_score": 0.0,
+      "semantic_score": 12.6,
+      "hybrid_score": 7.6,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": false,
+      "flagged_by_hybrid": false
+    },
+    {
+      "id": "tc_16",
+      "category": "unrelated_text",
+      "expected_similar": false,
+      "exact_score": 0.0,
+      "semantic_score": 12.0,
+      "hybrid_score": 7.2,
+      "hybrid_category": "Low Risk",
+      "flagged_by_exact": false,
+      "flagged_by_semantic": false,
+      "flagged_by_hybrid": false
+    }
+  ]
+}

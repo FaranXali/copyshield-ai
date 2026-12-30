@@ -1,0 +1,29 @@
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime state & private user data (never commit)
+data/copyshield.db
+data/copyshield.db-journal
+data/copyshield.db-wal
+data/copyshield.log
+data/private_refs/*
+!data/private_refs/.gitkeep
+
+# Generated ZIP archive
+copyshield-ai.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment secrets
+.env
+.env.*

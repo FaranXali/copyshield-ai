@@ -1,0 +1,28 @@
+{
+  "dataset_version": "local-v1-20261230",
+  "built_at": "2026-12-30T13:37:14.480464+00:00",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "total_documents": 39,
+  "total_passages": 79,
+  "duplicates_skipped": 0,
+  "sources_summary": [
+    {
+      "source_type": "admin_txt",
+      "document_count": 5
+    },
+    {
+      "source_type": "news",
+      "document_count": 24
+    },
+    {
+      "source_type": "wikipedia",
+      "document_count": 10
+    }
+  ],
+  "chunking": {
+    "sentences_per_chunk": 3,
+    "sentence_overlap": 1,
+    "min_chunk_words": 5
+  },
+  "licensing_note": "Includes only administrator-approved local references, optional AG News rows, public RSS headlines/descriptions, and CC BY-SA 4.0 Wikipedia extracts. Does NOT scan the entire internet."
+}

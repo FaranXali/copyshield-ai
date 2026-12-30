@@ -1,0 +1,8 @@
+# title: Renewable Energy & Grid Storage Brief
+# source_type: admin_txt
+# credibility: Administrator-Approved Science Reference
+# license: Original academic summary written for CopyShield AI (CC0)
+
+Solar photovoltaic and wind power generation continue to lower electricity carbon intensity across developing and industrialized power grids. Because sunlight and wind fluctuate across hours and seasons, reliable decarbonization depends on pairing variable renewable capacity with energy storage, regional transmission interconnects, and demand-response programs.
+
+Lithium-ion battery systems currently dominate short-duration grid balancing due to rapid response times and falling manufacturing costs. Long-duration alternatives such as pumped hydro storage, thermal batteries, and green hydrogen remain active areas of engineering research aimed at multi-day resilience during low-wind periods.

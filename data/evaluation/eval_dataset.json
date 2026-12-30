@@ -1,0 +1,150 @@
+{
+  "dataset_version": "copyshield-eval-v1",
+  "synthetic_notice": "All entries in this starter benchmark are synthetic, legally permitted research examples written specifically to evaluate exact vs. semantic vs. hybrid screening behavior.",
+  "reference_corpus": [
+    {
+      "doc_id": "ref_copyright",
+      "title": "Indian Copyright Act 1957 — Summary Notes",
+      "text": "The Copyright Act, 1957 governs copyright law in India and protects original creative expression fixed in a tangible form. Under Section 13 of the Act, copyright subsists in original literary, dramatic, musical, and artistic works, as well as cinematograph films and sound recordings. Crucially, copyright does not extend to underlying ideas, procedures, mathematical methods, or raw facts; it protects only the specific expression chosen by an author."
+    },
+    {
+      "doc_id": "ref_fair_dealing",
+      "title": "Fair Dealing Exceptions Summary",
+      "text": "Section 52 of the Indian Copyright Act outlines specific acts that do not constitute infringement, commonly described as fair dealing exceptions. These provisions cover fair dealing with literary, dramatic, musical, or artistic works for purposes including private or personal use, academic research, criticism or review, and reporting current events. Courts examine the purpose of use, amount and substantiality borrowed, and potential market harm when evaluating fairness."
+    },
+    {
+      "doc_id": "ref_hybrid",
+      "title": "Hybrid Text Similarity Notes",
+      "text": "Modern document screening combines lexical exact matching with dense semantic representations. Lexical techniques break normalized text into overlapping n-word shingles and compute Jaccard similarity or longest common substring lengths. These signals excel at pinpointing verbatim copy-paste phrases and minor edits such as deleted words or changed punctuation."
+    },
+    {
+      "doc_id": "ref_oss",
+      "title": "Open Source Licensing Foundations",
+      "text": "Open-source software licenses grant explicit copyright permissions allowing users to study, modify, and redistribute source code under defined conditions. Permissive licenses such as MIT and Apache 2.0 generally permit commercial reuse and closed-source distribution provided original copyright notices and disclaimers remain intact."
+    },
+    {
+      "doc_id": "ref_energy",
+      "title": "Renewable Energy & Grid Storage Brief",
+      "text": "Solar photovoltaic and wind power generation continue to lower electricity carbon intensity across developing and industrialized power grids. Because sunlight and wind fluctuate across hours and seasons, reliable decarbonization depends on pairing variable renewable capacity with energy storage, regional transmission interconnects, and demand-response programs."
+    },
+    {
+      "doc_id": "ref_metrics",
+      "title": "Research Evaluation Metrics Primer",
+      "text": "Evaluation metrics in retrieval and screening tasks typically balance precision against recall. Precision measures what fraction of flagged items are truly relevant matches, while recall captures what fraction of actual matching cases the system successfully detects. The F1 score combines precision and recall using their harmonic mean, providing a balanced summary alongside false positive and false negative counts."
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "tc_01",
+      "category": "verbatim_copied",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "The Copyright Act, 1957 governs copyright law in India and protects original creative expression fixed in a tangible form. Under Section 13 of the Act, copyright subsists in original literary, dramatic, musical, and artistic works, as well as cinematograph films and sound recordings."
+    },
+    {
+      "id": "tc_02",
+      "category": "verbatim_copied",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "Open-source software licenses grant explicit copyright permissions allowing users to study, modify, and redistribute source code under defined conditions. Permissive licenses such as MIT and Apache 2.0 generally permit commercial reuse and closed-source distribution provided original copyright notices and disclaimers remain intact."
+    },
+    {
+      "id": "tc_03",
+      "category": "verbatim_copied",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "Precision measures what fraction of flagged items are truly relevant matches, while recall captures what fraction of actual matching cases the system successfully detects. The F1 score combines precision and recall using their harmonic mean, providing a balanced summary alongside false positive and false negative counts."
+    },
+    {
+      "id": "tc_04",
+      "category": "lightly_paraphrased",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "The Copyright Act of 1957 regulates copyright in India and safeguards original creative expression recorded in a tangible medium. Under Section 13, protection applies to original literary, dramatic, musical, and artistic works, alongside films and sound recordings. Copyright never covers basic ideas or raw facts."
+    },
+    {
+      "id": "tc_05",
+      "category": "lightly_paraphrased",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "Modern similarity screening pairs lexical exact matching with dense semantic embeddings. Lexical methods split cleaned text into overlapping n-word shingles to calculate Jaccard similarity and longest common substrings, which reliably identify verbatim copied phrases and minor word edits."
+    },
+    {
+      "id": "tc_06",
+      "category": "lightly_paraphrased",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "Solar PV and wind energy continue reducing power grid carbon emissions worldwide. Since wind and sunshine vary by hour and season, steady decarbonization relies on combining variable generation with battery storage, interconnect lines, and flexible demand management."
+    },
+    {
+      "id": "tc_07",
+      "category": "heavily_paraphrased",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "In Indian intellectual property statutes, legal exceptions let scholars quote or inspect protected books, songs, and artworks for studying, reviewing, or reporting news without breaking the law. Judges weigh intent, portion reused, and commercial damage when deciding if the exception holds."
+    },
+    {
+      "id": "tc_08",
+      "category": "heavily_paraphrased",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "When businesses build apps from public codebases, terms like MIT or Apache allow selling modified products privately so long as attribution credits and license notices travel with the distribution."
+    },
+    {
+      "id": "tc_09",
+      "category": "heavily_paraphrased",
+      "expected_similar": true,
+      "synthetic": true,
+      "text": "Balancing how many alerts turn out genuine against how many real overlaps get caught is central to testing screening pipelines. A single harmonic average summarizes both proportions alongside error tallies."
+    },
+    {
+      "id": "tc_10",
+      "category": "similar_topic_independent",
+      "expected_similar": false,
+      "synthetic": true,
+      "text": "Universities across Karnataka increasingly run IPR workshops explaining patent filing timelines, prior-art searches, and trademark registration procedures to final-year engineering students preparing capstone prototypes."
+    },
+    {
+      "id": "tc_11",
+      "category": "similar_topic_independent",
+      "expected_similar": false,
+      "synthetic": true,
+      "text": "Hydropower dams in the Western Ghats balance monsoon reservoir inflows with dry-season irrigation demands, requiring hydrological forecasting models calibrated on forty years of river gauge records."
+    },
+    {
+      "id": "tc_12",
+      "category": "similar_topic_independent",
+      "expected_similar": false,
+      "synthetic": true,
+      "text": "Database administrators tune B-tree indexes, connection pools, and vacuum schedules to maintain predictable read latency when transactional workloads spike during end-of-semester course registration."
+    },
+    {
+      "id": "tc_13",
+      "category": "original_text",
+      "expected_similar": false,
+      "synthetic": true,
+      "text": "During the annual Mysore Dasara procession, artisans spend months restoring ceremonial wooden carriages, hand-painting intricate floral motifs, and rehearsing brass band arrangements across palace courtyards."
+    },
+    {
+      "id": "tc_14",
+      "category": "original_text",
+      "expected_similar": false,
+      "synthetic": true,
+      "text": "Sourdough bakers monitor ambient kitchen humidity and starter hydration ratios carefully so wild yeast colonies generate balanced lactic acidity and an open crumb inside cast-iron Dutch ovens."
+    },
+    {
+      "id": "tc_15",
+      "category": "unrelated_text",
+      "expected_similar": false,
+      "synthetic": true,
+      "text": "Astronomers measuring exoplanet transit light curves compare subtle periodic dips in stellar brightness to infer planetary orbital periods, equilibrium temperatures, and atmospheric water vapor signatures."
+    },
+    {
+      "id": "tc_16",
+      "category": "unrelated_text",
+      "expected_similar": false,
+      "synthetic": true,
+      "text": "Coral reef biologists survey branching Acropora colonies along shallow lagoons each summer, logging bleaching severity scores alongside sea surface temperature anomalies recorded by submerged buoys."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# title: Research Methodology & Academic Integrity Primer
+# source_type: admin_txt
+# credibility: Administrator-Approved Academic Reference
+# license: Original academic summary written for CopyShield AI (CC0)
+
+Systematic research methodology establishes a transparent plan for formulating research questions, reviewing prior literature, collecting valid evidence, and evaluating conclusions reproducibly. Researchers document dataset versions, experimental configurations, baseline comparisons, and known limitations so peers can verify reported outcomes without ambiguity.
+
+Academic integrity requires proper attribution whenever an author quotes verbatim language, summarizes an existing argument, adapts a diagram, or reuses published data. Paraphrasing a passage in different words without citing the original creator still constitutes unattributed borrowing in scholarly environments.
+
+Evaluation metrics in retrieval and screening tasks typically balance precision against recall. Precision measures what fraction of flagged items are truly relevant matches, while recall captures what fraction of actual matching cases the system successfully detects. The F1 score combines precision and recall using their harmonic mean, providing a balanced summary alongside false positive and false negative counts.

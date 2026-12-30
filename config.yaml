@@ -1,0 +1,88 @@
+# CopyShield AI Configuration
+# All scoring weights, thresholds, model settings, and file limits live here
+# so research parameters can be tuned without modifying application logic.
+
+app:
+  name: "CopyShield AI"
+  tagline: "Local Content Similarity & Copyright-Risk Screening"
+  version: "1.0.0"
+  disclaimer: "CopyShield AI estimates content similarity risk. Similarity is not proof of copyright infringement. This tool does not provide legal advice."
+  host: "127.0.0.1"
+  port: 8000
+
+paths:
+  data_dir: "data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  references_dir: "data/references"
+  private_refs_dir: "data/private_refs"
+  index_dir: "data/index"
+  evaluation_dir: "data/evaluation"
+  database_path: "data/copyshield.db"
+  log_file: "data/copyshield.log"
+
+uploads:
+  max_file_size_mb: 10
+  allowed_extensions:
+    - ".txt"
+    - ".docx"
+    - ".pdf"
+  min_text_length: 20
+  max_text_length: 120000
+
+chunking:
+  sentences_per_chunk: 3
+  sentence_overlap: 1
+  min_chunk_words: 5
+
+exact_matching:
+  shingle_sizes: [3, 5, 8]
+  # Weights for combining shingle containment/Jaccard signals across n-gram sizes
+  shingle_weights:
+    3: 0.25
+    5: 0.40
+    8: 0.35
+  min_phrase_match_words: 5
+  lcs_normalization_words: 20
+  # Relative weight of shingle score vs. longest common substring inside exact score
+  shingle_component_weight: 0.72
+  lcs_component_weight: 0.28
+
+semantic_matching:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 32
+  device: "cpu"
+  normalize_embeddings: true
+  default_top_k: 5
+  max_top_k: 10
+  candidate_multiplier: 8
+  # Cosine similarity floor to consider a chunk meaningfully related
+  relevance_threshold: 0.35
+  high_similarity_threshold: 0.72
+
+risk_scoring:
+  # Experimental research formula: Risk Score = (semantic_weight * Semantic) + (exact_weight * Exact)
+  semantic_weight: 0.60
+  exact_weight: 0.40
+  # Preliminary research thresholds (0-100 scale, NOT infringement probabilities)
+  thresholds:
+    low_max: 30
+    medium_max: 65
+    high_max: 100
+  labels:
+    low: "Low Risk"
+    medium: "Medium Risk"
+    high: "High Risk"
+
+privacy:
+  delete_uploaded_files_immediately: true
+  persist_submitted_text_default: false
+  require_consent_to_save_report: true
+  include_full_text_in_pdf_default: false
+
+live_discovery:
+  enabled: true
+  timeout_seconds: 6
+  max_results_per_source: 3
+  user_agent: "CopyShieldAI-AcademicResearch/1.0 (VTU RMIIPR Project; local screening)"
+  wikipedia_api_url: "https://en.wikipedia.org/w/api.php"

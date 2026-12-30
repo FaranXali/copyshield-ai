@@ -1,0 +1,10 @@
+# title: Software Licensing & Open Source Foundations
+# source_type: admin_txt
+# credibility: Administrator-Approved Technical Reference
+# license: Original academic summary written for CopyShield AI (CC0)
+
+Open-source software licenses grant explicit copyright permissions allowing users to study, modify, and redistribute source code under defined conditions. Permissive licenses such as MIT and Apache 2.0 generally permit commercial reuse and closed-source distribution provided original copyright notices and disclaimers remain intact.
+
+Copyleft licenses such as the GNU General Public License require derivative works distributed to others to share their source code under compatible terms. Creative Commons licenses serve a parallel function for educational texts, datasets, images, and encyclopedic content such as Wikipedia, which distributes articles under CC BY-SA 4.0 requiring attribution and share-alike compliance.
+
+Maintaining accurate provenance logs ensures organizations know which datasets, pre-trained models, and third-party libraries power an application. Respecting license terms reduces legal exposure and supports reproducible academic research.
