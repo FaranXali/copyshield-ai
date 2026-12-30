@@ -164,9 +164,11 @@ def generate_pdf_report(
     cat_key = str(report.get("risk_category_key", "low"))
     fg_col, bg_col = BAND_COLORS.get(cat_key, BAND_COLORS["low"])
     doc_label = _safe_text(report.get("document_label", "Submitted text"))
+    chunk_count = int(report.get("chunk_count", 0))
+    chunk_word = "chunk" if chunk_count == 1 else "chunks"
     story.append(Paragraph(f"Document: <b>{doc_label}</b> &nbsp;&middot;&nbsp; "
                            f"{int(report.get('word_count', 0))} words &nbsp;&middot;&nbsp; "
-                           f"{int(report.get('chunk_count', 0))} chunks &nbsp;&middot;&nbsp; "
+                           f"{chunk_count} {chunk_word} &nbsp;&middot;&nbsp; "
                            f"{float(report.get('processing_time_ms', 0)):.0f} ms", s_body))
     story.append(Spacer(1, 3 * mm))
 
