@@ -400,6 +400,68 @@
     return `<span class="badge badge-neutral">Shared Library</span>`;
   }
 
+  function cleanCitationTitle(raw) {
+    return String(raw || "Untitled source")
+      .replace(/\s*\(Wikipedia Snippet\)\s*$/i, "")
+      .trim();
+  }
+
+  function formatCitationDate(style) {
+    const now = new Date();
+    const monthsLong = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December",
+    ];
+    const monthsShort = [
+      "Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.",
+      "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec.",
+    ];
+    const d = now.getDate();
+    const y = now.getFullYear();
+    return style === "ieee"
+      ? `${monthsShort[now.getMonth()]} ${d}, ${y}`
+      : `${monthsLong[now.getMonth()]} ${d}, ${y}`;
+  }
+
+  function buildCitation(match, style) {
+    const title = cleanCitationTitle(match.source_title);
+    const url = (match.source_url || "").trim();
+    const isWiki = match.source_type === "wikipedia" || match.source_type === "live_snippet";
+    const sourceLabel = match.source_credibility || (match.source_scope === "private" ? "Private User Reference" : "Local Reference Library");
+    const dateStr = formatCitationDate(style);
+
+    if (style === "ieee") {
+      if (url) {
+        const container = isWiki ? "Wikipedia" : sourceLabel;
+        return `"${title}," ${container}. [Online]. Available: ${url}. [Accessed: ${dateStr}].`;
+      }
+      return `"${title}," ${sourceLabel} (local reference). [Accessed: ${dateStr}].`;
+    }
+
+    // Default: APA 7th edition (honest n.d. when publication date is unavailable)
+    if (url) {
+      const container = isWiki ? "In Wikipedia." : `${sourceLabel}.`;
+      return `${title}. (n.d.). ${container} Retrieved ${dateStr}, from ${url}`;
+    }
+    return `${title}. (n.d.). [${sourceLabel}].`;
+  }
+
+  async function copyTextSafe(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
+  }
+
   function renderResults(report) {
     document.getElementById("results-empty").hidden = true;
     document.getElementById("results-content").hidden = false;
@@ -527,6 +589,14 @@
                 <div class="explanation-box">
                   <strong>Why flagged:</strong> ${esc(m.explanation)}
                 </div>
+                <div class="citation-bar" data-match-idx="${idx}">
+                  <div class="citation-actions">
+                    <span class="citation-label">Cite source:</span>
+                    <button type="button" class="btn btn-xs btn-cloud" data-cite-style="apa" data-cite-idx="${idx}">Copy APA</button>
+                    <button type="button" class="btn btn-xs btn-cloud" data-cite-style="ieee" data-cite-idx="${idx}">Copy IEEE</button>
+                  </div>
+                  <div class="citation-preview mono" id="cite-preview-${idx}" hidden></div>
+                </div>
               </div>
             </article>`;
         })
@@ -537,6 +607,33 @@
           const card = btn.closest(".match-card");
           const isOpen = card.classList.toggle("open");
           btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      listEl.querySelectorAll("[data-cite-style]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.citeIdx);
+          const style = btn.dataset.citeStyle;
+          const match = matches[idx];
+          if (!match) return;
+          const citation = buildCitation(match, style);
+          const preview = document.getElementById(`cite-preview-${idx}`);
+          if (preview) {
+            preview.textContent = citation;
+            preview.hidden = false;
+          }
+          const origLabel = btn.textContent;
+          try {
+            await copyTextSafe(citation);
+            btn.textContent = "Copied ✓";
+            btn.classList.add("is-copied");
+          } catch (_err) {
+            btn.textContent = "Select below";
+          }
+          setTimeout(() => {
+            btn.textContent = origLabel;
+            btn.classList.remove("is-copied");
+          }, 1800);
         });
       });
     }

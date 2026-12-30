@@ -20,18 +20,20 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-# Brand palette matching the web interface
-NAVY = colors.HexColor("#0F172A")
-ACCENT = colors.HexColor("#2563EB")
-SLATE = colors.HexColor("#475569")
-MUTED = colors.HexColor("#64748B")
-BORDER = colors.HexColor("#E2E8F0")
-SUBTLE_BG = colors.HexColor("#F6F8FA")
+# Quiet-Sage brand palette matching the web interface
+NAVY = colors.HexColor("#1A2E2E")       # Deep pine charcoal ink
+ACCENT = colors.HexColor("#EA665B")     # Warm coral signature accent
+LINK_CORAL = colors.HexColor("#C24E44") # Accessible coral for URLs on cream/white
+SLATE = colors.HexColor("#2C4342")      # Pine-slate body text
+MUTED = colors.HexColor("#5D7774")      # Muted sage metadata
+BORDER = colors.HexColor("#B3C8C5")     # Soft sage hairline
+SUBTLE_BG = colors.HexColor("#E8F0ED")  # Misty sage tint
+CARD_BG = colors.HexColor("#F4F7F3")    # Cloud-cream card background
 
 BAND_COLORS = {
-    "low": (colors.HexColor("#15803D"), colors.HexColor("#F0FDF4")),
-    "medium": (colors.HexColor("#B45309"), colors.HexColor("#FFFBEB")),
-    "high": (colors.HexColor("#B91C1C"), colors.HexColor("#FEF2F2")),
+    "low": (colors.HexColor("#266448"), colors.HexColor("#E2F0E8")),
+    "medium": (colors.HexColor("#9A5F12"), colors.HexColor("#FBF0D8")),
+    "high": (colors.HexColor("#B43C33"), colors.HexColor("#FAE6E3")),
 }
 
 
@@ -112,7 +114,7 @@ def generate_pdf_report(
     header_table = Table(
         [
             [
-                Paragraph('CopyShield <font color="#2563EB">AI</font>', s_brand),
+                Paragraph('CopyShield <font color="#EA665B">AI</font>', s_brand),
                 Paragraph(
                     f"Similarity Screening Report<br/>"
                     f"Generated: {_safe_text(_format_timestamp(report.get('created_at', '')))}",
@@ -145,8 +147,9 @@ def generate_pdf_report(
     disc_tbl.setStyle(
         TableStyle(
             [
-                ("BACKGROUND", (0, 0), (-1, -1), SUBTLE_BG),
-                ("LINEBEFORE", (0, 0), (0, -1), 2, NAVY),
+                ("BACKGROUND", (0, 0), (-1, -1), CARD_BG),
+                ("BOX", (0, 0), (-1, -1), 0.5, BORDER),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.5, ACCENT),
                 ("LEFTPADDING", (0, 0), (-1, -1), 8),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 8),
                 ("TOPPADDING", (0, 0), (-1, -1), 6),
@@ -217,7 +220,7 @@ def generate_pdf_report(
     else:
         for m in matches:
             src_url = m.get("source_url")
-            url_line = f"<br/><font color='#2563EB'>{_safe_text(src_url)}</font>" if src_url else ""
+            url_line = f"<br/><font color='{LINK_CORAL.hexval()}'>{_safe_text(src_url)}</font>" if src_url else ""
             meta_line = (
                 f"#{int(m.get('rank', 0))} &nbsp;<b>{_safe_text(m.get('source_title', 'Unknown'))}</b>"
                 f"{url_line}<br/>"
@@ -257,6 +260,7 @@ def generate_pdf_report(
                         ("SPAN", (0, 0), (1, 0)),
                         ("SPAN", (0, 2), (1, 2)),
                         ("BACKGROUND", (0, 0), (1, 0), SUBTLE_BG),
+                        ("BACKGROUND", (0, 1), (1, 2), CARD_BG),
                         ("LEFTPADDING", (0, 0), (-1, -1), 7),
                         ("RIGHTPADDING", (0, 0), (-1, -1), 7),
                         ("TOPPADDING", (0, 0), (-1, -1), 5),
